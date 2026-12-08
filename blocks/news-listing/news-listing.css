@@ -1,0 +1,240 @@
+/* news-listing: text callout grid modelled on merkle.com/en/merkle-now/press-releases */
+.news-listing {
+  --nl-text: var(--text-color, #000);
+  --nl-accent: #0391f2;
+  --nl-skeleton: var(--light-color, #f2f2f2);
+  --nl-item-min-height: 151px;
+  --nl-date-size: 20px;
+  --nl-date-line: 24px;
+  --nl-body-size: 16px;
+  --nl-body-line: 20px;
+
+  font-family: var(--body-font-family, sans-serif);
+  color: var(--nl-text);
+}
+
+/* while loading, reserve a full viewport so content below (e.g. the footer)
+   is not pushed down in view when the list grows: avoids CLS */
+.news-listing:not([data-state]) {
+  min-height: 100vh;
+}
+
+.news-listing .news-listing-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
+  gap: 56px 20px;
+  margin: 16px 0;
+  padding: 0 0 16px;
+  list-style: none;
+}
+
+/* items keep their own height, so opening one "Read more" doesn't move its neighbours */
+.news-listing .news-listing-item {
+  display: flex;
+  flex-direction: column;
+  min-height: var(--nl-item-min-height);
+  margin: 0;
+  padding: 0;
+}
+
+.news-listing .news-listing-item-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.news-listing .news-listing-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.news-listing .news-listing-date {
+  display: block;
+  margin: 0 0 8px;
+  font-size: var(--nl-date-size);
+  font-weight: 700;
+  line-height: var(--nl-date-line);
+}
+
+.news-listing .news-listing-title {
+  display: -webkit-box;
+  margin: 21px 0;
+  overflow: hidden;
+  font-family: var(--body-font-family, sans-serif);
+  font-size: var(--nl-body-size);
+  font-weight: 400;
+  line-height: var(--nl-body-line);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+/* "Read more": text link with a blue bar that grows in from the left on hover */
+.news-listing .news-listing-more {
+  position: relative;
+  display: inline-block;
+  margin: 16px 0 4px;
+  padding: 0;
+  color: var(--nl-text);
+  font-size: var(--nl-body-size);
+  line-height: var(--nl-body-size);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.news-listing .news-listing-more::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  background-color: var(--nl-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease-out;
+}
+
+.news-listing .news-listing-more:focus-visible::before,
+.news-listing .news-listing-item:hover .news-listing-more::before,
+.news-listing .news-listing-details[open] .news-listing-more::before {
+  transform: scaleX(1);
+}
+
+.news-listing .news-listing-more:hover {
+  color: var(--nl-text);
+  text-decoration: none;
+}
+
+.news-listing .news-listing-more:focus-visible {
+  outline: 2px solid var(--nl-accent);
+  outline-offset: 4px;
+}
+
+/* summary used as the "Read more" toggle: hide the default marker */
+.news-listing summary.news-listing-more {
+  list-style: none;
+}
+
+.news-listing summary.news-listing-more::-webkit-details-marker {
+  display: none;
+}
+
+.news-listing .news-listing-intro {
+  margin: 16px 0 0;
+  font-size: var(--nl-body-size);
+  line-height: var(--nl-body-line);
+}
+
+/* skeleton */
+.news-listing .news-listing-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.news-listing .news-listing-skeleton-line {
+  display: block;
+  width: 100%;
+  height: 14px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--nl-skeleton) 0%, #e6e6e6 50%, var(--nl-skeleton) 100%);
+  background-size: 200% 100%;
+  animation: news-listing-shimmer 1.4s ease-in-out infinite;
+}
+
+.news-listing .news-listing-skeleton-date {
+  width: 60%;
+  height: var(--nl-date-line);
+  margin-bottom: 20px;
+}
+
+.news-listing .news-listing-skeleton-short {
+  width: 75%;
+}
+
+.news-listing .news-listing-skeleton-more {
+  width: 80px;
+  margin-top: auto;
+}
+
+@keyframes news-listing-shimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+/* status: visually hidden while loading/loaded (announced to AT), shown for empty/error */
+.news-listing .news-listing-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.news-listing[data-state="empty"] .news-listing-status,
+.news-listing[data-state="error"] .news-listing-status {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 16px 0;
+  padding: 16px 20px;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+  border: 1px solid #dadada;
+  border-left: 4px solid var(--nl-accent);
+}
+
+.news-listing[data-state="error"] .news-listing-status {
+  border-left-color: var(--brand-red, #dd3039);
+}
+
+@media (width >= 600px) {
+  .news-listing .news-listing-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 900px) {
+  .news-listing {
+    --nl-item-min-height: 212px;
+    --nl-date-size: 26px;
+    --nl-date-line: 32px;
+    --nl-body-size: 18px;
+    --nl-body-line: 24px;
+  }
+
+  .news-listing .news-listing-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 18px 0;
+  }
+
+  .news-listing .news-listing-date {
+    margin-bottom: 16px;
+  }
+
+  .news-listing .news-listing-title {
+    margin: 24px 0;
+  }
+
+  .news-listing .news-listing-more {
+    line-height: var(--nl-body-line);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .news-listing .news-listing-skeleton-line {
+    animation: none;
+  }
+
+  .news-listing .news-listing-more::before {
+    transition: none;
+  }
+}

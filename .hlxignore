@@ -6,3 +6,8 @@ package.json
 package-lock.json
 test/*
 sync-block-collection.sh
+catalog/
+content/docs/library/blocks/speakers.html
+content/drafts/speakers-edge.html
+content/docs/library/blocks/schedule.html
+content/drafts/schedule-edge.html

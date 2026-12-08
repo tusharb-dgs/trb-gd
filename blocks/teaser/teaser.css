@@ -1,0 +1,102 @@
+.section.teaser-section {
+  margin: 0;
+  padding: 24px 0 32px;
+  background-color: #000;
+  color: #fff;
+}
+
+/* source band is full-bleed: columns run edge to edge up to 1440px */
+main .section.teaser-section > .teaser-wrapper {
+  padding: 0;
+}
+
+/* mobile: 2 columns, no gutters (source 195px x 2 at 390px) */
+.teaser > ul,
+.teaser > .prosemirror-editor ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.teaser > ul > li,
+.teaser > .prosemirror-editor ul > li {
+  min-width: 0;
+}
+
+/* source letterboxes the square 1080 shape art into a 1280 x 864 frame */
+.teaser-image {
+  width: 100%;
+  aspect-ratio: 1280 / 864;
+  margin: 0;
+  overflow: hidden;
+}
+
+.teaser-image picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.teaser-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.teaser-content {
+  padding: 0 15px;
+  color: inherit;
+  text-align: left;
+}
+
+.teaser-title {
+  margin: 2.33em 0;
+  color: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.teaser-description {
+  margin: 0 0 16px;
+  color: inherit;
+  font-size: 16px;
+  line-height: 20px;
+}
+
+.teaser .teaser-title p,
+.teaser .teaser-description p {
+  margin: 0;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+@media (width >= 768px) {
+  .teaser-content {
+    padding: 0 30px;
+  }
+}
+
+@media (width >= 900px) {
+  .teaser > ul,
+  .teaser > .prosemirror-editor ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (width > 1200px) {
+  .teaser-title {
+    font-size: 21px;
+  }
+
+  .teaser-description {
+    font-size: 18px;
+    line-height: 24px;
+  }
+}

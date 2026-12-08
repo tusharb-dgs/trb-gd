@@ -1,0 +1,246 @@
+.hero-carousel-container .hero-carousel-wrapper {
+  max-width: unset;
+  padding: 0;
+}
+
+.hero-carousel {
+  position: relative;
+}
+
+.hero-carousel > ul,
+.hero-carousel > .prosemirror-editor ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* mobile: 528px band, content inset 64px top / 72px bottom, 15px sides */
+.hero-carousel-slide {
+  position: relative;
+  grid-area: 1 / 1;
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  min-height: 528px;
+  padding: 64px 15px 72px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(12px);
+  transition: opacity 500ms ease, transform 500ms ease;
+}
+
+.hero-carousel-slide[aria-hidden="false"] {
+  z-index: 1;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0);
+}
+
+/* source: .cmp-teaser-hero-gradient, transparent to black over the image height */
+.hero-carousel-slide::after {
+  position: absolute;
+  z-index: 1;
+  background: linear-gradient(rgb(0 0 0 / 0%), rgb(0 0 0 / 79%));
+  content: "";
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-carousel-slide picture {
+  position: absolute;
+  z-index: 0;
+  display: block;
+  inset: 0;
+}
+
+.hero-carousel-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+.hero-carousel-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 570px;
+  color: var(--background-color);
+}
+
+.section.center .hero-carousel-slide {
+  justify-content: center;
+}
+
+.section.center .hero-carousel-content {
+  text-align: center;
+}
+
+.hero-carousel-content h1,
+.hero-carousel-content h2,
+.hero-carousel-content h3,
+.hero-carousel-content h4,
+.hero-carousel-content h5,
+.hero-carousel-content h6 {
+  margin: 0;
+  color: inherit;
+  font-size: 44px;
+  font-weight: 400;
+  line-height: 40px;
+}
+
+/* description */
+.hero-carousel .hero-carousel-content p:not(.button-wrapper) {
+  margin: 16px 0 0;
+  padding: 2px 0;
+  font-size: 16px;
+  line-height: 20px;
+}
+
+/* eyebrow / pretitle: the leading paragraph */
+.hero-carousel .hero-carousel-content > p:first-child,
+.hero-carousel .hero-carousel-content > .prosemirror-editor:first-child p {
+  margin: 0 0 16px;
+  padding: 0;
+  color: #aeaebc;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 16px;
+  text-transform: uppercase;
+}
+
+.hero-carousel .hero-carousel-content .button-wrapper {
+  display: block;
+  margin: 32px 0 0;
+}
+
+main .hero-carousel .hero-carousel-content a.button:any-link {
+  width: 100%;
+  border: 0;
+  border-radius: 16px;
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 16px;
+  text-transform: uppercase;
+}
+
+main .hero-carousel .hero-carousel-content a.button.primary {
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+main .hero-carousel .hero-carousel-content a.button.secondary {
+  border: 2px solid var(--brand-red);
+  background-color: transparent;
+  color: var(--background-color);
+}
+
+main .hero-carousel .hero-carousel-content a.button.primary:hover,
+main .hero-carousel .hero-carousel-content a.button.primary:focus-visible {
+  background-color: var(--brand-blue);
+  color: var(--background-color);
+}
+
+main .hero-carousel .hero-carousel-content a.button.secondary:hover,
+main .hero-carousel .hero-carousel-content a.button.secondary:focus-visible {
+  background-color: var(--brand-red);
+  color: var(--background-color);
+}
+
+/* indicator bars: 52x2, 4px apart, 32px above the band bottom */
+.hero-carousel-navigation {
+  position: absolute;
+  bottom: 32px;
+  left: 15px;
+  z-index: 3;
+  display: flex;
+  gap: 4px;
+  width: fit-content;
+}
+
+.section.center .hero-carousel-navigation {
+  right: 0;
+  left: 0;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.hero-carousel-navigation button {
+  box-sizing: content-box;
+  width: 52px;
+  height: 2px;
+  padding: 7px 0 0;
+  border: 0;
+  background: #aeaebc content-box;
+  cursor: pointer;
+}
+
+.hero-carousel-navigation button[aria-pressed="true"] {
+  background-color: var(--brand-red);
+}
+
+.hero-carousel-navigation button:focus-visible {
+  outline: 2px solid var(--background-color);
+  outline-offset: 3px;
+}
+
+@media (width >= 900px) {
+  /* desktop: 522px band, content vertically centred, 30px inset within a 1440px frame */
+  .hero-carousel-slide {
+    min-height: 522px;
+    padding: 0 calc(max(0px, (100% - 1440px) / 2) + 30px);
+  }
+
+  .hero-carousel-slide::after {
+    background: linear-gradient(rgb(0 0 0 / 0%), rgb(0 0 0 / 85%));
+  }
+
+  .hero-carousel-content h1,
+  .hero-carousel-content h2,
+  .hero-carousel-content h3,
+  .hero-carousel-content h4,
+  .hero-carousel-content h5,
+  .hero-carousel-content h6 {
+    font-size: 52px;
+    line-height: 56px;
+  }
+
+  .hero-carousel .hero-carousel-content p:not(.button-wrapper) {
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .hero-carousel .hero-carousel-content > p:first-child,
+  .hero-carousel .hero-carousel-content > .prosemirror-editor:first-child p {
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .hero-carousel .hero-carousel-content .button-wrapper {
+    display: inline-block;
+    margin: 32px 8px 0 0;
+  }
+
+  main .hero-carousel .hero-carousel-content a.button:any-link {
+    width: auto;
+    padding: 15px 16px;
+    font-size: 18px;
+    line-height: 18px;
+  }
+
+  .hero-carousel-navigation {
+    bottom: 38px;
+    left: calc(max(0px, (100% - 1440px) / 2) + 30px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-carousel-slide {
+    transition: none;
+    transform: none;
+  }
+}

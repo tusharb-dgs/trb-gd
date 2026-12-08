@@ -1,0 +1,107 @@
+.schedule-table-wrapper {
+  width: 100%;
+}
+
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.schedule-table th,
+.schedule-table td {
+  border-bottom: 1px solid #dadada;
+  padding: 14px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.schedule-table th {
+  background-color: var(--light-color);
+  font-weight: 700;
+}
+
+.schedule-table th[data-field="time"] {
+  width: 18%;
+}
+
+.schedule-table th[data-field="session"] {
+  width: 38%;
+}
+
+.schedule-table th[data-field="speakers"] {
+  width: 26%;
+}
+
+.schedule-table th[data-field="location"] {
+  width: 18%;
+}
+
+.schedule-table td h2,
+.schedule-table td h3,
+.schedule-table td h4,
+.schedule-table td h5,
+.schedule-table td h6 {
+  margin: 0;
+}
+
+.schedule-error {
+  margin: 0 0 16px;
+  color: #b00020;
+}
+
+.schedule-caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (width <= 700px) {
+  .schedule-table,
+  .schedule-table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .schedule-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .schedule-table tbody tr {
+    display: block;
+    margin-bottom: 16px;
+    border: 1px solid #dadada;
+  }
+
+  .schedule-table tbody td {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    border-bottom: 1px solid #eee;
+  }
+
+  .schedule-table tbody td::before {
+    display: block;
+    margin-bottom: 4px;
+    content: attr(data-label);
+    font-weight: 700;
+  }
+
+  .schedule-table tbody td[data-field="time"] > * {
+    white-space: nowrap;
+  }
+
+  .schedule-table tbody td[data-empty="true"] {
+    display: none;
+  }
+}

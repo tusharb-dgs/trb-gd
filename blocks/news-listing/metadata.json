@@ -1,0 +1,11 @@
+{
+  "variantName": "news-listing",
+  "baseBlock": "custom",
+  "canonicalModel": "dynamic-list",
+  "visualCharacteristics": "Text-callout grid modelled on merkle.com press releases: 1 column on mobile, 2 from 600px, 4 from 900px (56px row gap, 20px column gap). Each item: bold date (26/32px desktop, 20/24px mobile), headline clamped to 3 lines (18/24px desktop, 16/20px mobile), and a 'Read more' text link whose 2px blue (#0391f2) underline grows in from the left on hover. Skeleton placeholders shimmer while loading.",
+  "contentPattern": "One-row block table. The first cell holds the API endpoint (EDS sheet JSON) as a link or plain URL text; empty falls back to https://main--trb-da--tusharb-dgs.aem.live/news-api.json. Data rows use Date (ISO yyyy-mm-dd or spreadsheet serial), Title, Introduction, and optional Link. Items are sorted newest first. 'Read more' links to Link when present, otherwise expands the Introduction in place.",
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Use to list news or press releases fetched at runtime from an EDS spreadsheet JSON endpoint.",
+  "reuseGuidance": "Point the first cell at any EDS sheet JSON with Date/Title/Introduction (and optional Link) columns. Endpoints on this site's own hosts are fetched same-origin so they work on preview, live and localhost."
+}

@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "url": "https://www.merkle.com/",
+  "path": "merkle",
+  "timestamp": "2026-12-03T15:56:10.274Z",
+  "title": "Merkle - We Power the Experience Economy",
+  "template": "home",
+  "blocks": [
+    "hero-carousel",
+    "feature-cards",
+    "teaser",
+    "teaser",
+    "teaser",
+    "teaser",
+    "embed-video",
+    "feature-cards-casestudy"
+  ],
+  "importScript": "477d0882b643"
+}

@@ -50,6 +50,56 @@ async function loadFonts() {
 }
 
 /**
+ * Checks for supported video URLs before creating a video embed block.
+ * @param {string} href The video link
+ * @returns {boolean} Whether the URL is a supported video
+ */
+function isVideoLink(href) {
+  try {
+    const url = new URL(href, window.location.href);
+    const host = url.hostname.toLowerCase();
+    const youtubeHost = host === 'youtu.be'
+      || host === 'youtube.com'
+      || host.endsWith('.youtube.com')
+      || host === 'youtube-nocookie.com'
+      || host.endsWith('.youtube-nocookie.com');
+
+    if (youtubeHost) {
+      return Boolean(
+        (host === 'youtu.be' && url.pathname.split('/').filter(Boolean)[0])
+        || url.searchParams.get('v')
+        || /^\/(?:embed|shorts|live)\/[^/]+/.test(url.pathname),
+      );
+    }
+
+    return /\.(mp4|webm|ogg)$/i.test(url.pathname);
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Turns standalone video links into playable thumbnail blocks.
+ * @param {Element} main The container element
+ */
+function buildEmbedVideoAutoBlocks(main) {
+  const videoLinks = [...main.querySelectorAll('p a[href]')]
+    .filter((link) => isVideoLink(link.href) && !link.closest('.embed-video'));
+
+  videoLinks.forEach((link) => {
+    const paragraph = link.closest('p');
+    if (
+      !paragraph
+      || paragraph.querySelectorAll('a').length !== 1
+      || paragraph.textContent.trim() !== link.textContent.trim()
+    ) return;
+
+    const embedBlock = buildBlock('embed-video', { elems: [link.cloneNode(true)] });
+    paragraph.replaceWith(embedBlock);
+  });
+}
+
+/**
  * Turns `/widgets/...` links into widget blocks.
  * @param {Element} main The container element
  */
@@ -96,6 +146,7 @@ function buildAutoBlocks(main) {
         });
       });
     }
+    buildEmbedVideoAutoBlocks(main);
     buildWidgetAutoBlocks(main);
   } catch (error) {
     // eslint-disable-next-line no-console

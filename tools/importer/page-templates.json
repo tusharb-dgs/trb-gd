@@ -1,0 +1,117 @@
+{
+  "metadata": {
+    "projectType": "da"
+  },
+  "templates": [
+    {
+      "name": "home",
+      "urls": [
+        "https://www.merkle.com/"
+      ],
+      "representativeUrl": "https://www.merkle.com/",
+      "description": "Merkle home page: hero carousel, featured content cards, capabilities teaser, sizzle video and case-study carousel. Imported to /merkle.",
+      "urlPattern": "/",
+      "blocks": [
+        {
+          "name": "hero-carousel",
+          "instances": [
+            "div.teasercarousel"
+          ]
+        },
+        {
+          "name": "feature-cards",
+          "instances": [
+            "div.teasergallerylist.mer-featured-tgl"
+          ]
+        },
+        {
+          "name": "teaser",
+          "instances": [
+            "div.container.responsivegrid.text-left"
+          ]
+        },
+        {
+          "name": "embed-video",
+          "instances": [
+            "div.video"
+          ]
+        },
+        {
+          "name": "feature-cards-casestudy",
+          "instances": [
+            "div.listcards.teasergallerylist"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "rc2",
+          "name": "Hero carousel",
+          "selector": [
+            ".blue-black-background:has(.teasercarousel)",
+            "div.teasercarousel"
+          ],
+          "style": null,
+          "blocks": [
+            "hero-carousel"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc3",
+          "name": "Our latest and greatest",
+          "selector": [
+            "div.teaser.cmp-teaser-layout-large.content-center:not(.cmp-teaser-blue-black)"
+          ],
+          "style": "center",
+          "blocks": [
+            "feature-cards"
+          ],
+          "defaultContent": [
+            "div.teaser.cmp-teaser-layout-large.content-center:not(.cmp-teaser-blue-black)"
+          ]
+        },
+        {
+          "id": "rc4a",
+          "name": "Built for the experience economy",
+          "selector": [
+            "div.teaser.cmp-teaser-blue-black.top-spacer-s"
+          ],
+          "style": "dark",
+          "blocks": [
+            "teaser"
+          ],
+          "defaultContent": [
+            "div.teaser.cmp-teaser-blue-black.top-spacer-s"
+          ]
+        },
+        {
+          "id": "rc4b",
+          "name": "Partnering with ambitious brands for 30+ years",
+          "selector": [
+            "div.teaser.cmp-teaser-blue-black.top-spacer-m"
+          ],
+          "style": "dark, center",
+          "blocks": [
+            "embed-video"
+          ],
+          "defaultContent": [
+            "div.teaser.cmp-teaser-blue-black.top-spacer-m"
+          ]
+        },
+        {
+          "id": "rc4c",
+          "name": "Our work in action",
+          "selector": [
+            "div.listcards.teasergallerylist"
+          ],
+          "style": "dark",
+          "blocks": [
+            "feature-cards-casestudy"
+          ],
+          "defaultContent": []
+        }
+      ]
+    }
+  ]
+}

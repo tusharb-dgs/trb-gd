@@ -1,0 +1,454 @@
+/* ==========================================================================
+   Feature Cards — values matched to merkle.com teasergallerylist (default)
+   and listcards (casestudy). Mobile first; desktop layout at >= 900px.
+   ========================================================================== */
+
+/* default variant: horizontally scrolling cards on mobile */
+.feature-cards > ul,
+.feature-cards > .prosemirror-editor ul {
+  display: flex;
+  gap: 0 15px;
+  margin: 0 0 16px;
+  padding: 8px 0;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.feature-cards > ul::-webkit-scrollbar,
+.feature-cards > .prosemirror-editor ul::-webkit-scrollbar {
+  display: none;
+}
+
+.feature-cards .feature-cards-card {
+  min-width: 0;
+}
+
+.feature-cards > ul > .feature-cards-card,
+.feature-cards > .prosemirror-editor ul > .feature-cards-card {
+  flex: 0 0 calc(78.3% - 15px);
+  aspect-ratio: 290 / 383;
+  scroll-snap-align: start;
+}
+
+.feature-cards .feature-cards-link {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 24px;
+  background-color: #000;
+  color: #fff;
+  text-align: left;
+  text-decoration: none;
+}
+
+.feature-cards .feature-cards-link:any-link {
+  color: #fff;
+}
+
+.feature-cards .feature-cards-link:hover,
+.feature-cards .feature-cards-link:focus-visible {
+  color: #fff;
+  text-decoration: none;
+}
+
+.feature-cards .feature-cards-link:focus-visible {
+  outline: 3px solid var(--link-color);
+  outline-offset: 3px;
+}
+
+.feature-cards .feature-cards-image {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+}
+
+.feature-cards .feature-cards-image::after {
+  position: absolute;
+  background: linear-gradient(180deg, rgb(0 0 0 / 85%), transparent);
+  content: "";
+  inset: 0;
+}
+
+.feature-cards .feature-cards-image picture,
+.feature-cards .feature-cards-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.feature-cards .feature-cards-image img {
+  object-fit: cover;
+  transition: transform 0.4s ease-in-out;
+}
+
+.feature-cards .feature-cards-content {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  height: 100%;
+  padding: 24px 16px;
+  text-align: left;
+}
+
+.feature-cards .feature-cards-category,
+.feature-cards .feature-cards-title,
+.feature-cards .feature-cards-cta {
+  margin: 0;
+}
+
+.feature-cards .feature-cards-category,
+.feature-cards .feature-cards-category p {
+  color: #aeaebc;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 16px;
+  text-transform: uppercase;
+}
+
+.feature-cards .feature-cards-category p,
+.feature-cards .feature-cards-title p,
+.feature-cards .feature-cards-cta p {
+  margin: 0;
+}
+
+.feature-cards .feature-cards-title {
+  margin-top: 16px;
+}
+
+.feature-cards .feature-cards-title,
+.feature-cards .feature-cards-title p {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+/* the source hides "Learn more" below desktop */
+.feature-cards .feature-cards-cta {
+  display: none;
+  margin-top: auto;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.feature-cards .feature-cards-cta p {
+  margin-top: auto;
+}
+
+.feature-cards .feature-cards-cta-label {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 3px;
+  color: #fff;
+}
+
+/* animated underline under the CTA label */
+.feature-cards .feature-cards-cta-label::before {
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: #0391f2;
+  content: "";
+  transform: scaleX(0);
+  transform-origin: right bottom;
+  transition: transform 0.25s ease-out;
+}
+
+@media (width >= 900px) {
+  .feature-cards > ul,
+  .feature-cards > .prosemirror-editor ul {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 32px 20px;
+    margin: 0 0 18px;
+    overflow: hidden;
+  }
+
+  .feature-cards > ul > .feature-cards-card,
+  .feature-cards > .prosemirror-editor ul > .feature-cards-card {
+    flex: none;
+  }
+
+  .feature-cards > ul > .feature-cards-card:first-child,
+  .feature-cards > .prosemirror-editor ul > .feature-cards-card:first-child {
+    aspect-ratio: auto;
+  }
+
+  .feature-cards .feature-cards-category,
+  .feature-cards .feature-cards-category p {
+    font-size: 15px;
+  }
+
+  .feature-cards .feature-cards-title,
+  .feature-cards .feature-cards-title p {
+    font-size: 21px;
+  }
+
+  .feature-cards .feature-cards-cta {
+    display: block;
+    font-size: 18px;
+    line-height: 18px;
+  }
+
+  .feature-cards .feature-cards-link:hover .feature-cards-cta-label::before,
+  .feature-cards .feature-cards-link:focus-visible .feature-cards-cta-label::before {
+    transform: scaleX(1);
+    transform-origin: left bottom;
+  }
+
+  /* first card: black text panel left, image right */
+  .feature-cards:not(.casestudy) .feature-cards-card:first-child .feature-cards-image {
+    left: 50%;
+  }
+
+  .feature-cards:not(.casestudy) .feature-cards-card:first-child .feature-cards-image::after {
+    display: none;
+  }
+
+  .feature-cards:not(.casestudy) .feature-cards-card:first-child .feature-cards-content {
+    width: 50%;
+    background-color: #000;
+  }
+
+  /* other cards: CTA fades in and image zooms on hover */
+  .feature-cards:not(.casestudy) .feature-cards-card:not(:first-child) .feature-cards-cta {
+    opacity: 0;
+    transition: opacity 0.4s ease-in-out;
+  }
+
+  .feature-cards:not(.casestudy) .feature-cards-card:not(:first-child) .feature-cards-link:hover .feature-cards-cta,
+  .feature-cards:not(.casestudy) .feature-cards-card:not(:first-child) .feature-cards-link:focus-visible .feature-cards-cta {
+    opacity: 1;
+  }
+
+  .feature-cards:not(.casestudy) .feature-cards-card:not(:first-child) .feature-cards-link:hover .feature-cards-image img {
+    transform: scale(1.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feature-cards .feature-cards-image img,
+  .feature-cards .feature-cards-cta,
+  .feature-cards .feature-cards-cta-label::before {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   casestudy variant
+   ========================================================================== */
+
+.section.feature-cards-case-study {
+  margin: 0;
+  padding: 40px 0;
+  background-color: #000;
+  color: #fff;
+}
+
+/* mobile: heading, card track, then arrows bottom right */
+.feature-cards.casestudy .feature-cards-carousel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+.feature-cards.casestudy .feature-cards-carousel-intro {
+  display: contents;
+}
+
+.feature-cards.casestudy .feature-cards-carousel-heading {
+  order: 0;
+  max-width: none;
+  margin: 0 0 32px;
+  color: #fff;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 32px;
+}
+
+.feature-cards.casestudy .feature-cards-carousel-navigation {
+  display: flex;
+  order: 2;
+  justify-self: end;
+  gap: 16px;
+  margin: 24px 0 0;
+}
+
+/* 40px circles with the source's chevron icon (masked, so it can recolour) */
+.feature-cards.casestudy .feature-cards-carousel-navigation button {
+  position: relative;
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background-color: #e5e5e9;
+  color: #000;
+  font-size: 0;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
+}
+
+.feature-cards.casestudy .feature-cards-carousel-navigation button::before {
+  position: absolute;
+  inset: 0;
+  background-color: currentcolor;
+  content: "";
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M16.2218 15.0502L21.1716 20L16.222 24.9496L17.6362 26.3638L24 20L17.636 13.636L16.2218 15.0502Z'/%3E%3C/svg%3E") center / 40px 40px no-repeat;
+}
+
+.feature-cards.casestudy .feature-cards-carousel-navigation .feature-cards-carousel-previous::before {
+  transform: scaleX(-1);
+}
+
+.feature-cards.casestudy .feature-cards-carousel-navigation button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.feature-cards.casestudy .feature-cards-carousel-navigation button:disabled {
+  background-color: #f2f2f4;
+  color: #d6d6df;
+  cursor: default;
+}
+
+.feature-cards.casestudy .feature-cards-carousel-navigation button:hover:not(:disabled) {
+  background-color: var(--brand-red);
+  color: #fff;
+}
+
+.feature-cards.casestudy .feature-cards-carousel-viewport {
+  order: 1;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+}
+
+.feature-cards.casestudy .feature-cards-carousel-viewport:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.feature-cards.casestudy .feature-cards-carousel-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.feature-cards.casestudy .feature-cards-list {
+  display: grid;
+  grid-auto-columns: calc(75% - 3.7px);
+  grid-auto-flow: column;
+  gap: 0 15px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* editor twin keeps the casestudy card sizing above the base card rule inside DA quick-edit */
+/* stylelint-disable-next-line no-descending-specificity */
+.feature-cards.casestudy .feature-cards-card,
+.feature-cards.casestudy > .prosemirror-editor ul > .feature-cards-card {
+  min-width: 0;
+  aspect-ratio: 255 / 454;
+  scroll-snap-align: start;
+}
+
+.feature-cards.casestudy .feature-cards-link {
+  border-radius: 24px;
+  background-color: var(--brand-navy);
+}
+
+.feature-cards.casestudy .feature-cards-content {
+  padding: 24px 16px;
+}
+
+/* outrank `main .section.dark p` so the eyebrow keeps its grey */
+.feature-cards.casestudy .feature-cards-category p {
+  color: #aeaebc;
+}
+
+.feature-cards.casestudy .feature-cards-image::after {
+  background: linear-gradient(180deg, rgb(0 0 0 / 95%) 0.03%, transparent 99.97%);
+}
+
+.feature-cards.casestudy .feature-cards-cta {
+  display: block;
+  margin-top: 24px;
+}
+
+.feature-cards.casestudy .feature-cards-cta p {
+  margin-top: 0;
+}
+
+/* the source shows the CTA underline permanently below desktop */
+.feature-cards.casestudy .feature-cards-cta-label::before {
+  transform: scaleX(1);
+}
+
+@media (width >= 900px) {
+  /* 25% heading column with arrows bottom left, 75% card track */
+  .feature-cards.casestudy .feature-cards-carousel {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    align-items: stretch;
+  }
+
+  .feature-cards.casestudy .feature-cards-carousel-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .feature-cards.casestudy .feature-cards-carousel-heading {
+    margin: 0;
+    padding-top: 24px;
+    font-size: 44px;
+    line-height: 48px;
+  }
+
+  .feature-cards.casestudy .feature-cards-carousel-navigation {
+    margin: auto 0 0;
+  }
+
+  .feature-cards.casestudy .feature-cards-list {
+    grid-auto-columns: calc((100% - 40px) / 3);
+    gap: 0 20px;
+  }
+
+  .feature-cards.casestudy .feature-cards-cta {
+    margin-top: 32px;
+  }
+
+  .feature-cards.casestudy .feature-cards-cta-label::before {
+    transform: scaleX(0);
+  }
+
+  .feature-cards.casestudy .feature-cards-link:hover .feature-cards-cta-label::before,
+  .feature-cards.casestudy .feature-cards-link:focus-visible .feature-cards-cta-label::before {
+    transform: scaleX(1);
+  }
+
+  .feature-cards.casestudy .feature-cards-link:hover .feature-cards-image img {
+    transform: scale(1.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feature-cards.casestudy .feature-cards-carousel-viewport {
+    scroll-behavior: auto;
+  }
+}
